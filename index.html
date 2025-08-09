@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Matrix</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Matriks Lengkap</title>
+    <style>
+        :root {
+            --primary-color: #3a56a5;
+            --secondary-color: #5a7cce;
+            --highlight-color: #ff7e5f;
+            --background-light: #f8f9fa;
+            --background-dark: #343a40;
+            --text-light: #f8f9fa;
+            --text-dark: #212529;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+        }
+
+        .calculator-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .matrix-input-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .matrix-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .matrix-title {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .matrix {
+            display: grid;
+            gap: 5px;
+            padding: 10px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .matrix input {
+            width: 60px;
+            height: 40px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background-color: #f8f9fa;
+        }
+        .matrix input:hover {
+            background-color: white;
+            box-shadow: 0 0 5px rgba(74,111,165,0.2);
+        }
+
+        .matrix input:focus {
+            outline: none;
+            border-color: var(--highlight-color);
+            box-shadow: 0 0 0 2px rgba(255, 126, 95, 0.2);
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .dimension-controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        select, button {
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        select {
+            border: 1px solid #ddd;
+            background-color: white;
+        }
+
+        button {
+            border: none;
+            background-color: var(--primary-color);
+            color: white;
+            min-width: 120px;
+        }
+
+        button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .operation-btn {
+            background-color: var(--highlight-color);
+        }
+
+        .operation-btn:hover {
+            background-color: #ff6a45;
+        }
+
+        .result-section {
+            margin-top: 30px;
+            display: none;
+        }
+
+        .result-title {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .result-matrix {
+            display: grid;
+            gap: 5px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin: 0 auto;
+            max-width: fit-content;
+        }
+
+        .result-cell {
+            width: 70px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f8ff;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .error-message {
+            color: #dc3545;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+            display: none;
+            padding: 10px;
+            background-color: #ffecec;
+            border-radius: 4px;
+            border-left: 4px solid #dc3545;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (max-width: 768px) {
+            .matrix input {
+                width: 50px;
+                height: 35px;
+                font-size: 14px;
+            }
+            .result-cell {
+                width: 60px;
+                height: 45px;
+                font-size: 16px;
+            }
+            button, select {
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Kalkulator Matriks Lengkap</h1>
+        <p style="text-align: center; color: var(--secondary-color); margin-top: -20px;">Lakukan operasi matriks kompleks dengan mudah</p>
+        
+        <div class="calculator-container">
+            <div class="dimension-controls">
+                <div>
+                    <label for="rows1">Baris:</label>
+                    <select id="rows1">
+                        <option value="1">1</option>
+                        <option value="2" selected>2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="cols1">Kolom:</label>
+                    <select id="cols1">
+                        <option value="1">1</option>
+                        <option value="2" selected>2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="rows2">Rows:</label>
+                    <select id="rows2">
+                        <option value="1">1</option>
+                        <option value="2" selected>2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="cols2">Columns:</label>
+                    <select id="cols2">
+                        <option value="1">1</option>
+                        <option value="2" selected>2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="matrix-input-section">
+                <div class="matrix-container">
+                    <div class="matrix-title">Matriks A</div>
+                    <div class="matrix" id="matrixA">
+                        <!-- Matrix cells will be generated here -->
+                    </div>
+                </div>
+                <div class="matrix-container">
+                    <div class="matrix-title">Matriks B</div>
+                    <div class="matrix" id="matrixB">
+                        <!-- Matrix cells will be generated here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="updateMatrices" title="Perbarui ukuran matriks">Perbarui Matriks</button>
+                <button class="operation-btn" id="addBtn" title="Penjumlahan dua matriks elemen-per-elemen">Jumlah (A+B)</button>
+                <button class="operation-btn" id="subtractBtn" title="Pengurangan matriks B dari matriks A">Kurang (A-B)</button>
+                <button class="operation-btn" id="multiplyBtn" title="Perkalian matriks">Kali (A×B)</button>
+                <button class="operation-btn" id="determinantBtn" title="Hitung determinan (harus matriks persegi)">Determinan A</button>
+                <button class="operation-btn" id="inverseBtn" title="Hitung invers matriks (hanya untuk 2x2 atau 3x3)">Invers A</button>
+                <button class="operation-btn" id="transposeBtn" title="Tukar baris dan kolom">Transpos A</button>
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+
+            <div class="result-section" id="resultSection">
+                <h2 class="result-title">Hasil</h2>
+                <div class="result-matrix" id="resultMatrix">
+                    <!-- Result will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize matrices
+        let matrixA = [];
+        let matrixB = [];
+        let result = [];
+        
+        // DOM elements
+        const rows1Select = document.getElementById('rows1');
+        const cols1Select = document.getElementById('cols1');
+        const rows2Select = document.getElementById('rows2');
+        const cols2Select = document.getElementById('cols2');
+        const matrixAEl = document.getElementById('matrixA');
+        const matrixBEl = document.getElementById('matrixB');
+        const resultSection = document.getElementById('resultSection');
+        const resultMatrixEl = document.getElementById('resultMatrix');
+        const errorMessageEl = document.getElementById('errorMessage');
+        
+        // Buttons
+        const updateBtn = document.getElementById('updateMatrices');
+        const addBtn = document.getElementById('addBtn');
+        const subtractBtn = document.getElementById('subtractBtn');
+        const multiplyBtn = document.getElementById('multiplyBtn');
+        const determinantBtn = document.getElementById('determinantBtn');
+        const inverseBtn = document.getElementById('inverseBtn');
+        const transposeBtn = document.getElementById('transposeBtn');
+        
+        // Create matrix input grid
+        function createMatrixInput(rows, cols, element) {
+            element.innerHTML = '';
+            element.style.gridTemplateColumns = `repeat(${cols}, auto)`;
+            
+            for (let i = 0; i < rows; i++) {
+                for (let j = 0; j < cols; j++) {
+                    const input = document.createElement('input');
+                    input.type = 'number';
+                    input.step = 'any';
+                    input.value = '0';
+                    input.dataset.row = i;
+                    input.dataset.col = j;
+                    element.appendChild(input);
+                }
+            }
+        }
+        
+        // Get matrix values from input
+        function getMatrixValues(element, rows, cols) {
+            const matrix = [];
+            const inputs = element.querySelectorAll('input');
+            
+            for (let i = 0; i < rows; i++) {
+                matrix[i] = [];
+                for (let j = 0; j < cols; j++) {
+                    const input = inputs[i * cols + j];
+                    matrix[i][j] = parseFloat(input.value) || 0;
+                }
+            }
+            
+            return matrix;
+        }
+        
+        // Update matrices
+        function updateMatrices() {
+            const rows1 = parseInt(rows1Select.value);
+            const cols1 = parseInt(cols1Select.value);
+            const rows2 = parseInt(rows2Select.value);
+            const cols2 = parseInt(cols2Select.value);
+            
+            createMatrixInput(rows1, cols1, matrixAEl);
+            createMatrixInput(rows2, cols2, matrixBEl);
+            
+            matrixA = getMatrixValues(matrixAEl, rows1, cols1);
+            matrixB = getMatrixValues(matrixBEl, rows2, cols2);
+            
+            hideResult();
+        }
+        
+        // Display result
+        function displayResult(resultMatrix) {
+            resultMatrixEl.innerHTML = '';
+            const rows = resultMatrix.length;
+            const cols = resultMatrix[0].length;
+            
+            resultMatrixEl.style.gridTemplateColumns = `repeat(${cols}, auto)`;
+            
+            for (let i = 0; i < rows; i++) {
+                for (let j = 0; j < cols; j++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'result-cell';
+                    
+                    // Format number (avoid showing things like 0.0000000000001)
+                    const value = resultMatrix[i][j];
+                    let displayValue;
+                    
+                    if (Number.isInteger(value)) {
+                        displayValue = value.toString();
+                    } else {
+                        displayValue = parseFloat(value.toFixed(6)).toString();
+                        // Remove trailing zeros and . if needed
+                        if (displayValue.indexOf('.') !== -1) {
+                            displayValue = displayValue.replace(/\.?0+$/, '');
+                        }
+                    }
+                    
+                    cell.textContent = displayValue;
+                    resultMatrixEl.appendChild(cell);
+                }
+            }
+            
+            resultSection.style.display = 'block';
+        }
+        
+        function hideResult() {
+            resultSection.style.display = 'none';
+        }
+        
+        function showError(message) {
+            errorMessageEl.textContent = message;
+            errorMessageEl.style.display = 'block';
+            setTimeout(() => {
+                errorMessageEl.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Matrix operations
+        function addMatrices(a, b) {
+            const rows = a.length;
+            const cols = a[0].length;
+            const result = [];
+            
+            if (rows !== b.length || cols !== b[0].length) {
+                showError('Matrices must have the same dimensions for addition');
+                return null;
+            }
+            
+            for (let i = 0; i < rows; i++) {
+                result[i] = [];
+                for (let j = 0; j < cols; j++) {
+                    result[i][j] = a[i][j] + b[i][j];
+                }
+            }
+            
+            return result;
+        }
+        
+        function subtractMatrices(a, b) {
+            const rows = a.length;
+            const cols = a[0].length;
+            const result = [];
+            
+            if (rows !== b.length || cols !== b[0].length) {
+                showError('Matrices must have the same dimensions for subtraction');
+                return null;
+            }
+            
+            for (let i = 0; i < rows; i++) {
+                result[i] = [];
+                for (let j = 0; j < cols; j++) {
+                    result[i][j] = a[i][j] - b[i][j];
+                }
+            }
+            
+            return result;
+        }
+        
+        function multiplyMatrices(a, b) {
+            const aRows = a.length;
+            const aCols = a[0].length;
+            const bRows = b.length;
+            const bCols = b[0].length;
+            
+            if (aCols !== bRows) {
+                showError('Number of columns in Matrix A must match number of rows in Matrix B for multiplication');
+                return null;
+            }
+            
+            const result = new Array(aRows);
+            for (let i = 0; i < aRows; i++) {
+                result[i] = new Array(bCols).fill(0);
+            }
+            
+            for (let i = 0; i < aRows; i++) {
+                for (let j = 0; j < bCols; j++) {
+                    for (let k = 0; k < aCols; k++) {
+                        result[i][j] += a[i][k] * b[k][j];
+                    }
+                }
+            }
+            
+            return result;
+        }
+        
+        function getDeterminant(matrix) {
+            const size = matrix.length;
+            
+            if (size !== matrix[0].length) {
+                showError('Matrix must be square to calculate determinant');
+                return null;
+            }
+            
+            if (size === 1) {
+                return matrix[0][0];
+            }
+            
+            if (size === 2) {
+                return matrix[0][0] * matrix[1][1] - matrix[0][1] * matrix[1][0];
+            }
+            
+            if (size === 3) {
+                // Sarrus method for 3x3 matrix
+                return (
+                    matrix[0][0] * matrix[1][1] * matrix[2][2] +
+                    matrix[0][1] * matrix[1][2] * matrix[2][0] +
+                    matrix[0][2] * matrix[1][0] * matrix[2][1] -
+                    matrix[0][2] * matrix[1][1] * matrix[2][0] -
+                    matrix[0][1] * matrix[1][0] * matrix[2][2] -
+                    matrix[0][0] * matrix[1][2] * matrix[2][1]
+                );
+            }
+            
+            if (size === 4) {
+                // Laplace expansion for 4x4 matrix
+                let det = 0;
+                for (let i = 0; i < size; i++) {
+                    const minor = getMinor(matrix, 0, i);
+                    const sign = (i % 2 === 0) ? 1 : -1;
+                    det += sign * matrix[0][i] * getDeterminant(minor);
+                }
+                return det;
+            }
+            
+            showError('Determinant calculation is only supported for matrices up to 4x4');
+            return null;
+        }
+        
+        function getMinor(matrix, row, col) {
+            return matrix
+                .filter((_, i) => i !== row)
+                .map(r => r.filter((_, j) => j !== col));
+        }
+        
+        function getTranspose(matrix) {
+            const rows = matrix.length;
+            const cols = matrix[0].length;
+            const result = [];
+            
+            for (let j = 0; j < cols; j++) {
+                result[j] = [];
+                for (let i = 0; i < rows; i++) {
+                    result[j][i] = matrix[i][j];
+                }
+            }
+            
+            return result;
+        }
+        
+        function getInverse(matrix) {
+            const size = matrix.length;
+            
+            if (size !== matrix[0].length) {
+                showError('Matrix must be square to calculate inverse');
+                return null;
+            }
+            
+            const det = getDeterminant(matrix);
+            
+            if (det === 0) {
+                showError('Matrix is singular (determinant is 0), inverse does not exist');
+                return null;
+            }
+            
+            if (size === 2) {
+                const a = matrix[0][0];
+                const b = matrix[0][1];
+                const c = matrix[1][0];
+                const d = matrix[1][1];
+                
+                return [
+                    [d / det, -b / det],
+                    [-c / det, a / det]
+                ];
+            }
+            
+            if (size === 3) {
+                const adjugate = [
+                    [
+                        (matrix[1][1] * matrix[2][2] - matrix[1][2] * matrix[2][1]),
+                        -(matrix[0][1] * matrix[2][2] - matrix[0][2] * matrix[2][1]),
+                        (matrix[0][1] * matrix[1][2] - matrix[0][2] * matrix[1][1])
+                    ],
+                    [
+                        -(matrix[1][0] * matrix[2][2] - matrix[1][2] * matrix[2][0]),
+                        (matrix[0][0] * matrix[2][2] - matrix[0][2] * matrix[2][0]),
+                        -(matrix[0][0] * matrix[1][2] - matrix[0][2] * matrix[1][0])
+                    ],
+                    [
+                        (matrix[1][0] * matrix[2][1] - matrix[1][1] * matrix[2][0]),
+                        -(matrix[0][0] * matrix[2][1] - matrix[0][1] * matrix[2][0]),
+                        (matrix[0][0] * matrix[1][1] - matrix[0][1] * matrix[1][0])
+                    ]
+                ];
+                
+                const inverse = [];
+                for (let i = 0; i < size; i++) {
+                    inverse[i] = [];
+                    for (let j = 0; j < size; j++) {
+                        inverse[i][j] = adjugate[j][i] / det;
+                    }
+                }
+                
+                return inverse;
+            }
+            
+            showError('Inverse calculation is only supported for 2x2 and 3x3 matrices');
+            return null;
+        }
+        
+        // Event listeners
+        updateBtn.addEventListener('click', updateMatrices);
+        
+        addBtn.addEventListener('click', () => {
+            matrixA = getMatrixValues(matrixAEl, parseInt(rows1Select.value), parseInt(cols1Select.value));
+            matrixB = getMatrixValues(matrixBEl, parseInt(rows2Select.value), parseInt(cols2Select.value));
+            
+            const result = addMatrices(matrixA, matrixB);
+            if (result) {
+                displayResult(result);
+            }
+        });
+        
+        subtractBtn.addEventListener('click', () => {
+            matrixA = getMatrixValues(matrixAEl, parseInt(rows1Select.value), parseInt(cols1Select.value));
+            matrixB = getMatrixValues(matrixBEl, parseInt(rows2Select.value), parseInt(cols2Select.value));
+            
+            const result = subtractMatrices(matrixA, matrixB);
+            if (result) {
+                displayResult(result);
+            }
+        });
+        
+        multiplyBtn.addEventListener('click', () => {
+            matrixA = getMatrixValues(matrixAEl, parseInt(rows1Select.value), parseInt(cols1Select.value));
+            matrixB = getMatrixValues(matrixBEl, parseInt(rows2Select.value), parseInt(cols2Select.value));
+            
+            const result = multiplyMatrices(matrixA, matrixB);
+            if (result) {
+                displayResult(result);
+            }
+        });
+        
+        determinantBtn.addEventListener('click', () => {
+            matrixA = getMatrixValues(matrixAEl, parseInt(rows1Select.value), parseInt(cols1Select.value));
+            
+            const det = getDeterminant(matrixA);
+            if (det !== null) {
+                displayResult([[det]]);
+            }
+        });
+        
+        transposeBtn.addEventListener('click', () => {
+            matrixA = getMatrixValues(matrixAEl, parseInt(rows1Select.value), parseInt(cols1Select.value));
+            
+            const result = getTranspose(matrixA);
+            if (result) {
+                displayResult(result);
+            }
+        });
+        
+        inverseBtn.addEventListener('click', () => {
+            matrixA = getMatrixValues(matrixAEl, parseInt(rows1Select.value), parseInt(cols1Select.value));
+            
+            const result = getInverse(matrixA);
+            if (result) {
+                displayResult(result);
+            }
+        });
+        
+        // Initialize
+        updateMatrices();
+    </script>
+</body>
+</html>
+<!-- partial -->
+  
+</body>
+</html>
